@@ -40,6 +40,14 @@
       },
       {
         "@type": "Question",
+        "name": "Why license Belcarra USBLAN for CDC-NCM when Windows 11 includes a native NCM driver?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Windows 11's basic inbox NCM driver lacks a built-in host DHCP server, Windows 10 support, OEM branding, and bring-up diagnostics. Belcarra USBLAN adds isolated /29 host-side DHCP addressing for up to 16 concurrent devices without admin privileges, unified Windows 11 (AMD64/ARM64) and Windows 10 (AMD64) coverage, custom or Belcarra-allocated VID/PID INF packages, SPDX SBOMs for EU CRA and EO 14028 compliance, DebugView and checked/debug (chk) diagnostic kits, and direct engineering support."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Can our engineering team evaluate USBLAN on our hardware before licensing?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -175,6 +183,16 @@
         <li><strong>Simultaneous Power and Charging:</strong> A single standard USB cable delivers both high-speed data communications and device power or battery charging, eliminating extra power adapters.</li>
       </ul>
       <p>For a detailed technical comparison matrix and low-level transfer mechanics, see the <a href="driver-overview.html#why-usb"><strong>Driver Overview and Architecture: Interface Comparison Table →</strong></a></p>
+
+      <h2 id="usblan-vs-inbox-ncm">Why license Belcarra USBLAN for CDC-NCM when Windows 11 includes a native NCM driver?</h2>
+      <p>While Windows 11 includes a basic inbox CDC-NCM driver, OEM engineering teams license <strong>Belcarra USBLAN</strong> to avoid field deployment gaps and gain full lifecycle control:</p>
+      <ul>
+        <li><strong>Built-In Host DHCP and Multi-Device Isolation:</strong> The inbox driver relies on APIPA fallback or an on-device DHCP server, risking IP conflicts when multiple devices connect. USBLAN's built-in host-side DHCP server assigns isolated <code>/29</code> subnets for up to 16 concurrent devices with zero user configuration or administrator rights (see <a href="address-management.html"><strong>Address Management</strong></a>).</li>
+        <li><strong>Consistent Windows 10 and Windows 11 Coverage:</strong> Windows 10 has no inbox NCM driver. USBLAN delivers a single, Microsoft-signed driver across Windows 11 (AMD64 and ARM64) and Windows 10 (AMD64).</li>
+        <li><strong>OEM Branding, VID/PID Matching, and Composite Binding:</strong> Ships as a silent, branded installer matched to your USB-IF VID/PID (or a dedicated PID allocated under Belcarra's Vendor ID) with deterministic composite interface (<code>&amp;MI_xx</code>) selection.</li>
+        <li><strong>Supply Chain Compliance and Bring-Up Support:</strong> Includes independent SPDX SBOMs (EU CRA / US EO 14028), DebugView kernel trace output, optional checked/debug (<code>chk</code>) kits for NTB and Endpoint 0 diagnostics, and direct access to Belcarra driver engineers.</li>
+      </ul>
+      <p>For the full protocol breakdown, see <a href="protocols.html#cdc-ncm-usblan"><strong>USB CDC-NCM: Belcarra USBLAN vs. Windows 11 Inbox Driver →</strong></a></p>
 
       <h2>Can our engineering team evaluate USBLAN on our hardware before licensing?</h2>
       <p>Yes. Belcarra provides OEM Demonstration Driver Kits for qualified engineering teams. Engineering teams can submit an <a href="evaluation-request.html"><strong>OEM Evaluation Driver Request</strong></a> to specify target architectures, USB VID/PID, protocols, and DHCP settings. Demonstration kits include driver binaries for Windows 11 (AMD64 and ARM64) and Windows 10 (AMD64), sample INF files, diagnostic tools, and direct technical consultation to assist with your prototype bring-up. The demo driver runs for 30 minutes per session, after which the device must be replugged to reset.</p>

@@ -68,6 +68,14 @@
               "@type": "Answer",
               "text": "Yes. Once the Belcarra USBLAN driver is installed, the device operates as a standard NDIS network card. End users can access internal device web servers (e.g. http://192.168.x.x) or REST APIs directly through any browser without needing Windows administrator or elevated privileges."
             }
+          },
+          {
+            "@type": "Question",
+            "name": "Why use Belcarra USBLAN for CDC-NCM instead of the Windows 11 inbox NCM driver?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "While Windows 11 includes a basic inbox NCM driver, Belcarra USBLAN adds a built-in host DHCP server with isolated /29 subnets for up to 16 concurrent devices, consistent support across both Windows 11 (AMD64/ARM64) and Windows 10 (AMD64), OEM-branded INF packages with custom or Belcarra-allocated VID/PID matching, SPDX SBOM supply chain compliance, DebugView and checked/debug bring-up diagnostics, and direct engineering support."
+            }
           }
         ]
       }
@@ -148,8 +156,8 @@
               <td><strong>USB CDC-NCM</strong></td>
               <td>USB-IF Class 0x02, SubClass 0x0D</td>
               <td>Yes (Network Transfer Blocks)</td>
-              <td>Partial / basic</td>
-              <td><span style="color: #047857; font-weight: 600;">Optimized Multi-Frame</span></td>
+              <td>Basic inbox driver (no host DHCP, Win10, or OEM branding)</td>
+              <td><span style="color: #047857; font-weight: 600;">Full OEM + Host DHCP</span></td>
               <td>High-bandwidth USB-Ethernet adapters, 5G/LTE routers, camera streaming</td>
             </tr>
             <tr>
@@ -203,12 +211,22 @@
       </ul>
 
       <!-- In-Depth Technical Guide: CDC-NCM -->
-      <h2>USB CDC-NCM (Network Control Model)</h2>
+      <h2 id="cdc-ncm">USB CDC-NCM (Network Control Model)</h2>
       <p><strong>CDC-NCM</strong> is the direct successor to CDC-ECM, engineered specifically for High-Speed USB (USB 2.0) and SuperSpeed USB (USB 3.x) links. While CDC-ECM transmits only one Ethernet frame per USB transfer, CDC-NCM introduces <em>Network Transfer Blocks (NTBs)</em> that aggregate multiple IP datagrams into single USB transfers.</p>
       <ul>
         <li><strong>Framing Efficiency:</strong> Higher payload efficiency with reduced USB bus interrupt overhead compared to single-frame protocols.</li>
         <li><strong>Host CPU Utilization:</strong> Lower CPU overhead per packet by amortizing transfer processing across aggregated frames.</li>
         <li><strong>Best For:</strong> Higher-bandwidth applications such as 5G/LTE modems, USB-to-Ethernet adapters, camera streaming, and modern embedded Linux hardware.</li>
+      </ul>
+
+      <h3 id="cdc-ncm-usblan">Why License Belcarra USBLAN Instead of the Windows 11 Inbox CDC-NCM Driver?</h3>
+      <p>Although Windows 11 includes a basic inbox CDC-NCM driver, hardware OEMs choose <strong>Belcarra USBLAN</strong> to eliminate field configuration friction, support mixed OS fleets, and maintain full control over their driver supply chain:</p>
+      <ul>
+        <li><strong>Built-In Host DHCP and Multi-Device Isolation:</strong> The Windows 11 inbox driver relies on APIPA fallback or an on-device DHCP server, which can cause IP collisions when multiple units are connected. USBLAN includes an optional kernel-mode DHCP server that assigns isolated <code>/29</code> subnets for up to 16 concurrent devices with zero user setup or administrator privileges (see <a href="address-management.html"><strong>Address Management</strong></a>).</li>
+        <li><strong>Consistent Windows 10 and Windows 11 Support:</strong> Windows 10 (still widely deployed in industrial, medical, and enterprise environments) has no inbox CDC-NCM driver. Belcarra provides one consistent, Microsoft-signed driver across Windows 11 (AMD64 and ARM64) and Windows 10 (AMD64).</li>
+        <li><strong>OEM Branding, VID/PID Matching, and Composite Control:</strong> Deliver silent redistributable installers branded with your company and product names, matched deterministically to your USB-IF VID/PID (or a dedicated PID allocated under Belcarra's Vendor ID) and composite sub-interfaces (<code>&amp;MI_xx</code>).</li>
+        <li><strong>Supply Chain Compliance and Bring-Up Diagnostics:</strong> Every release includes independent SPDX-standard SBOMs aligned with the EU Cyber Resilience Act (CRA) and US EO 14028, DigiCert-signed catalogs, real-time DebugView kernel trace output, optional checked/debug (<code>chk</code>) kits for NTB and Endpoint 0 inspection, and direct access to Belcarra driver architects.</li>
+        <li><strong>Multi-Protocol Flexibility:</strong> Automatically supports CDC-NCM alongside CDC-ECM, CDC-EEM, and legacy RNDIS within a single driver package.</li>
       </ul>
 
       <!-- In-Depth Technical Guide: CDC-EEM -->
