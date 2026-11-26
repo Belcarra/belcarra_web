@@ -1,3 +1,13 @@
 /uninstalling /troubleshooting#driver-store-cleanup 301
 /uninstalling.html /troubleshooting#driver-store-cleanup 301
 /index.html / 301
+/p/faq.html /faq 301
+/p/contact-information.html /contact-us 301
+/2015/08/ndis-63-instantgo-developer-notes.html /driver-overview 301
+/2013/05/installing-usblan-demo-in-windows-8.html /evaluation-request 301
+/2012/08/usblan-support-for-rndis-protocol.html /protocols 301
+/2018/11/usblan-for-macos.html /protocols 301
+/2011/04 /#announcements 301
+/2011/04/ /#announcements 301
+/feeds/* /#announcements 301
+
