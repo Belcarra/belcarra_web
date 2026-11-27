@@ -43,7 +43,7 @@
         "name": "Why license Belcarra USBLAN for CDC-NCM when Windows 11 includes a native NCM driver?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Windows 11's basic inbox NCM driver lacks a built-in host DHCP server, Windows 10 support, OEM branding, and bring-up diagnostics. Belcarra USBLAN adds isolated /29 host-side DHCP addressing for up to 16 concurrent devices without admin privileges, unified Windows 11 (AMD64/ARM64) and Windows 10 (AMD64) coverage, custom or Belcarra-allocated VID/PID INF packages, SPDX SBOMs for EU CRA and EO 14028 compliance, DebugView and checked/debug (chk) diagnostic kits, and direct engineering support."
+          "text": "Windows 11's basic inbox NCM driver lacks a built-in host DHCP server, Windows 10 support, OEM branding, and bring-up diagnostics. Belcarra USBLAN adds isolated /29 host-side DHCP addressing for up to 16 concurrent devices without admin privileges, unified Windows 11 (AMD64/ARM64) and Windows 10 (AMD64) coverage, custom or Belcarra-allocated VID/PID INF packages, SPDX SBOMs to support EU CRA and EO 14028 workflows, DebugView and checked/debug (chk) diagnostic kits, and direct engineering support."
         }
       },
       {
@@ -99,7 +99,7 @@
         "name": "What is an SBOM and how does Belcarra support supply chain compliance?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A Software Bill of Materials (SBOM) is an inventory of all software components, libraries, and build metadata included in a release. Belcarra provides independent SPDX-standard SBOMs for delivery kits and nested redistributables, enabling OEM hardware manufacturers to meet EU Cyber Resilience Act (CRA) and US NTIA supply chain transparency requirements."
+          "text": "A Software Bill of Materials (SBOM) is an inventory of all software components, libraries, and build metadata included in a release. Belcarra provides independent SPDX-standard SBOMs for delivery kits and nested redistributables, helping OEM hardware manufacturers prepare supply chain documentation for frameworks such as the EU Cyber Resilience Act (CRA) and US NTIA guidelines."
         }
       },
       {
@@ -190,7 +190,7 @@
         <li><strong>Built-In Host DHCP and Multi-Device Isolation:</strong> The inbox driver relies on APIPA fallback or an on-device DHCP server, risking IP conflicts when multiple devices connect. USBLAN's built-in host-side DHCP server assigns isolated <code>/29</code> subnets for up to 16 concurrent devices with zero user configuration or administrator rights (see <a href="address-management.html"><strong>Address Management</strong></a>).</li>
         <li><strong>Consistent Windows 10 and Windows 11 Coverage:</strong> Windows 10 has no inbox NCM driver. USBLAN delivers a single, Microsoft-signed driver across Windows 11 (AMD64 and ARM64) and Windows 10 (AMD64).</li>
         <li><strong>OEM Branding, VID/PID Matching, and Composite Binding:</strong> Ships as a silent, branded installer matched to your USB-IF VID/PID (or a dedicated PID allocated under Belcarra's Vendor ID) with deterministic composite interface (<code>&amp;MI_xx</code>) selection.</li>
-        <li><strong>Supply Chain Compliance and Bring-Up Support:</strong> Includes independent SPDX SBOMs (EU CRA / US EO 14028), DebugView kernel trace output, optional checked/debug (<code>chk</code>) kits for NTB and Endpoint 0 diagnostics, and direct access to Belcarra driver engineers.</li>
+        <li><strong>Supply Chain Readiness and Bring-Up Support:</strong> Includes independent SPDX SBOMs (supporting EU CRA and US EO 14028 documentation), DebugView kernel trace output, optional checked/debug (<code>chk</code>) kits for NTB and Endpoint 0 diagnostics, and direct access to Belcarra driver engineers.</li>
       </ul>
       <p>For the full protocol breakdown, see <a href="protocols.html#cdc-ncm-usblan"><strong>USB CDC-NCM: Belcarra USBLAN vs. Windows 11 Inbox Driver →</strong></a></p>
 
