@@ -5,7 +5,7 @@ Unlike traditional USB modems that bridge to external networks, modern smart dev
 Belcarra's USBLAN driver incorporates a built-in kernel-mode DHCP server designed specifically for point-to-point USB links:
 
 - **Zero-Configuration Operation:** Assigns transparent, conflict-free IP addresses without requiring user intervention or administrator privileges.
-- **Multi-Device Support:** Allocates isolated `/29` subnets (8 IP addresses per device) supporting up to 32 concurrent USB devices without address collisions.
+- **Multi-Device Support:** Allocates isolated `/29` subnets (8 IP addresses per device) supporting up to 16 concurrent USB devices without address collisions.
 - **Multicast Discovery Architecture:** Uses lightweight UDP multicast requests (`226.1.1.1:2000`) and unicast device replies (`port 2001`) for fast device discovery without brute-force subnet sweeps.
 - **Configurable Lease Times:** Supports rapid device reconnects without re-negotiation delays.
 
