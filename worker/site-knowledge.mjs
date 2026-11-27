@@ -73,6 +73,12 @@ export const documents = [
     "url": "/#announcement-2023-03-arm64-support-for-windows-11"
   },
   {
+    "title": "Windows 7, 8, 8.1 Kits Discontinued",
+    "date": "2023-03-01",
+    "text": "After more than two decades of supporting Windows NDIS USB networking across successive OS generations, Belcarra retired new distribution kits for Windows 7, 8, and 8.1 in alignment with Microsoft's platform lifecycle.\n\nActive engineering, testing, and driver delivery focus on **Windows 11 (AMD64 and ARM64)** and **Windows 10 (AMD64)**, while existing OEM customers with legacy sustaining requirements may continue using their archived builds.",
+    "url": "/#announcement-2023-03-windows-7-8-81-kits-discontinued"
+  },
+  {
     "title": "Raspberry Pi Networks with USBLAN",
     "date": "2020-07-01",
     "text": "Belcarra released [pi_zero_connected](https://github.com/Belcarra/pi_zero_connected), an open-source workflow for headless Raspberry Pi Zero USB gadget networking with USBLAN on Windows hosts.\n\nIt configures USB Ethernet gadgets on the FAT32 `/boot` partition prior to first boot\u2014eliminating the need to edit Linux `ext` filesystems on Windows or Mac, and enabling cable-only power and networking without monitors, keyboards, or pre-configured Wi-Fi.\n\n- **GitHub Repository:** [Belcarra/pi_zero_connected](https://github.com/Belcarra/pi_zero_connected)",
