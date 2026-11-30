@@ -57,19 +57,19 @@ export const documents = [
   {
     "title": "Raspberry Pi USB Gadget Control Through MCP",
     "date": "2026-10-26",
-    "text": "Belcarra's [pigadget_mcp](https://github.com/Belcarra/pigadget_mcp) provides a Model Context Protocol (MCP) service for configuring and monitoring Raspberry Pi USB gadgets remotely.\n\nScripts and AI agents can select EEM, ECM, RNDIS, or NCM, specify USB vendor and product IDs (VID/PID), configure static IPv4 or DHCP addressing, and retrieve device identity and connection status. It supports repeatable driver and device testing, including software disconnect/reconnect operations and cleanup after a test.\n\nThe service uses Belcarra's [gadgetconfig](https://github.com/Belcarra/gadgetconfig) tools to create and control Linux USB gadget configurations. Install gadgetconfig on the Pi first, then run `pigadget_mcp` as a headless service, directly accessible to an MCP client or through an MCP broker on a trusted network. For interactive desktop use, gadgetconfig also includes the `gadgetapp` graphical interface.\n\n- **GitHub Repository:** [Belcarra/pigadget_mcp](https://github.com/Belcarra/pigadget_mcp)\n- **Underlying Toolset:** [Belcarra/gadgetconfig](https://github.com/Belcarra/gadgetconfig)",
+    "text": "Belcarra's [pigadget_mcp](https://github.com/Belcarra/pigadget_mcp) provides a Model Context Protocol (MCP) service for remotely configuring and monitoring Raspberry Pi USB gadgets built on [gadgetconfig](https://github.com/Belcarra/gadgetconfig).\n\nScripts and AI agents can switch protocols (CDC-NCM, CDC-EEM, CDC-ECM, RNDIS), set USB VID/PID and IPv4/DHCP options, and automate disconnect/reconnect cycles for repeatable Windows driver testing. See the [USB Device Framework Guide](gadget.html) for gadget setup details.",
     "url": "/#announcement-2026-10-26-raspberry-pi-usb-gadget-control-through-mcp"
   },
   {
     "title": "USBLAN for Windows: Updated Secure Development and Maintenance Process",
     "date": "2026-09-28",
-    "text": "Belcarra has updated its secure development, maintenance, verification, and delivery practices for USBLAN for Windows across AMD64 and ARM64 platforms.\n\nAs OEM supply chain security and regulatory requirements expand\u2014including the EU Cyber Resilience Act (CRA) and US Executive Order 14028\u2014Belcarra has formalized its end-to-end driver lifecycle spanning source review, defensive validation, Microsoft signing, dual-layer package integrity, and immutable release distribution.\n\n**Key updates and engineering practices:**\n- **Independent SPDX SBOMs:** Master delivery kits and nested redistributable packages each feature independent SPDX Software Bills of Materials (SBOM) to assist OEMs with EU CRA and US NTIA compliance obligations.\n- **Dual-layer package integrity:** DigiCert-signed integrity catalogs and package manifests verify authentic file checksums and prevent unauthorized substitution or tampering.\n- **Package verification tooling:** Browser-based cryptographic verification and Windows PowerShell scripts accompany each release so teams can quickly confirm package integrity.\n- **Immutable release archiving:** Master driver binaries and debugging symbols (`.pdb`) are archived in immutable storage, linking customer packages to verifiable master build hashes.\n- **Multi-architecture testing:** Continuous regression testing across Windows 10 AMD64, Windows 11 AMD64, and Windows 11 ARM64 using configurable Linux USB gadget testbeds.\n- **Direct security reporting:** Dedicated security contact point at security@belcarra.com with principal engineering review and traceable remediation workflows.",
+    "text": "Belcarra updated its secure build, verification, and release workflow for USBLAN across Windows 10 (AMD64) and Windows 11 (AMD64 and ARM64) to help OEMs prepare supply chain documentation for evolving frameworks such as the EU Cyber Resilience Act (CRA) and US Executive Order 14028.\n\nEach release pairs DigiCert-signed integrity manifests and immutable `.pdb`/binary archiving with independent SPDX SBOMs for both the single unified OEM package and its embedded distributable end-user kit, alongside dedicated security reporting at `security@belcarra.com`.",
     "url": "/#announcement-2026-09-28-usblan-secure-development-and-maintenance-process"
   },
   {
     "title": "ARM64 Support for Windows 11",
     "date": "2023-03-01",
-    "text": "Belcarra added ARM64 support for USBLAN on Windows 11 to align with modern OEM platform roadmaps.\n\nFor many hardware programs, ARM64 is no longer an edge case. It is a production target for portable devices, low-power designs, and specialized systems where power and integration constraints matter. This update allows teams to deploy a unified USB networking strategy across Windows 11 AMD64 and ARM64 host environments (alongside existing Windows 10 AMD64 deployments).\n\nThis support expansion keeps the same USB networking model and protocol coverage expected from existing USBLAN deployments. Engineering teams can evaluate architecture-specific performance and validation requirements without reworking core product assumptions.\n\nRecommended next steps for integration teams:\n- Confirm package and signing flow for Windows 11 ARM64 and AMD64 hosts.\n- Execute protocol validation on CDC-NCM, CDC-EEM, CDC-ECM, and RNDIS as required.\n- Re-run suspend/resume, reconnect, and long-duration stability tests on Windows 11 ARM64 hosts.",
+    "text": "Belcarra added native Windows 11 ARM64 support to USBLAN alongside existing Windows 11 AMD64 and Windows 10 AMD64 builds. ARM64 support ships inside the same single unified OEM package covering all four USB networking protocols (`CDC-NCM`, `CDC-EEM`, `CDC-ECM`, and `RNDIS`).\n\nSee the [Driver Overview and Architecture](driver-overview.html) page for supported targets and packaging details.",
     "url": "/#announcement-2023-03-arm64-support-for-windows-11"
   },
   {
@@ -87,109 +87,55 @@ export const documents = [
   {
     "title": "Tools for Configuring and Working with USB Gadgets (gadgetconfig)",
     "date": "2020-04-10",
-    "text": "Belcarra released `gadgetconfig`, an open-source toolset designed to simplify creating, configuring, and managing Linux USB Gadget devices using kernel ConfigFS and `libcomposite`.\n\nSetting up USB Gadget devices on embedded Linux targets\u2014such as Raspberry Pi boards, BeagleBones, and custom embedded platforms\u2014often requires fragile manual shell scripts to configure sysfs directories. `gadgetconfig` introduces declarative JSON definitions and systemd service integration to make device-side gadget deployment reliable, repeatable, and maintainable.\n\nKey features and capabilities:\n- Declarative JSON definitions: Define device descriptors (VID, PID, device class), multi-language strings, and functions in a clean, structured schema.\n- Multi-function composite gadgets: Combine networking protocols (CDC-ECM, CDC-EEM, CDC-NCM, RNDIS) with serial communication (CDC-ACM), HID, or mass storage.\n- Microsoft OS Descriptors: Native support for `os_desc` configuration to enable deterministic host matching and seamless driver binding on Windows hosts.\n- systemd service integration: Manage gadget lifecycle and state cleanly during system boot and runtime.\n- Early-boot shell script export: Convert JSON definitions into standalone shell scripts (`gadgetconfig --sh-auto`) for early init environments without Python runtime overhead.\n- Repository and installation: Available on PyPI via `pip3 install gadgetconfig` and open source on GitHub at [github.com/Belcarra/gadgetconfig](https://github.com/Belcarra/gadgetconfig).",
+    "text": "Belcarra released `gadgetconfig`, an open-source toolset for declaratively configuring Linux ConfigFS and `libcomposite` USB gadgets via JSON definitions, Microsoft OS Descriptors (`os_desc`), and `systemd` services\u2014replacing fragile custom shell scripts on Raspberry Pi, BeagleBone, and embedded Linux targets.\n\nAvailable via `pip3 install gadgetconfig` and on [GitHub](https://github.com/Belcarra/gadgetconfig). See the [USB Device Framework Guide](gadget.html) for integration examples.",
     "url": "/#announcement-2020-04-tools-for-configuring-and-working-with-usb-gadgets"
   },
   {
     "title": "Microchip PIC32MZ Network over USB Demo Kit Available on GitHub",
     "date": "2019-11-06",
-    "text": "Belcarra published a demonstration kit on GitHub for the Belcarra PIC32MZ USBLAN Driver using Microchip's PIC32MZ EF Starter Kit and PIC32MZ EF Curiosity Board.\n\nThe project demonstrates how Networking over USB can be used as a low-cost alternative to Ethernet or Wi-Fi, transferring TCP/IP frames at close to Ethernet performance (over 80 Mbps). The Belcarra PIC32MZ USBLAN Function Driver implements CDC-EEM to establish a point-to-point network connection between the PIC32MZ board and a Windows, macOS, or Linux host with zero-copy buffer efficiency.\n\nKey features and setup highlights:\n- Supports PIC32MZ EF Starter Kit (DM320007-C), Curiosity Board (DM320104-BNDL), and EC Starter Kit.\n- Based on Microchip Harmony 3 framework demonstration project (web_net_server_nvm_mpfs).\n- Includes Telnet, Iperf, Zeroconf, and USB High Speed Device drivers.\n- Windows evaluation driver repository available via [belcarra_usblan_iot_demo_drivers](https://github.com/Belcarra/belcarra_usblan_iot_demo_drivers).\n- Demonstration project available on GitHub: [pic32mz_usblan_harmony3_demo](https://github.com/Belcarra/pic32mz_usblan_harmony3_demo).",
+    "text": "Belcarra published a demonstration kit on GitHub for the PIC32MZ USBLAN Function Driver (CDC-EEM) running on Microchip's PIC32MZ EF Starter Kit and Curiosity Board with Harmony 3, achieving over 80 Mbps TCP/IP throughput over USB High-Speed links.\n\n- **Demo Project:** [Belcarra/pic32mz_usblan_harmony3_demo](https://github.com/Belcarra/pic32mz_usblan_harmony3_demo)\n- **Windows Evaluation Drivers:** [Belcarra/belcarra_usblan_iot_demo_drivers](https://github.com/Belcarra/belcarra_usblan_iot_demo_drivers)",
     "url": "/#announcement-2019-11-microchip-pic32mz-network-over-usb-demo"
-  },
-  {
-    "title": "Beaglebone USB TestDrive",
-    "date": "2016-08-01",
-    "text": "Belcarra introduced a BeagleBone-focused USB TestDrive workflow to accelerate evaluation and proof-of-concept work.\n\nTestDrive posts are intended to shorten the path from initial hardware connection to meaningful networking validation. Rather than requiring extensive setup, the approach concentrates on practical host/device interoperability and protocol behavior under real engineering constraints.\n\nFor teams evaluating USB networking viability, this kind of guided setup reduces uncertainty early in a project and helps identify integration gaps before committing to full productization.\n\nTypical evaluation outcomes include:\n- Confirmation of end-to-end host/device link establishment.\n- Early throughput and reconnect behavior data.\n- A repeatable base for internal demo and customer validation workflows.",
-    "url": "/#announcement-2016-08-beaglebone-usb-testdrive"
   },
   {
     "title": "Address Management and Device Discovery",
     "date": "2015-03-01",
-    "text": "Belcarra has published a technical paper on address management and device discovery for smart devices using TCP/IP networking over USB.\n\nUnlike traditional USB modems that bridge to external networks, modern smart devices (IoT endpoints, medical instruments, industrial controllers) terminate the network link directly at the device, creating an isolated two-node segment between Windows and the hardware.\n\nBelcarra's USBLAN driver incorporates a built-in kernel-mode DHCP server designed specifically for point-to-point USB links:\n\n- **Zero-Configuration Operation:** Assigns transparent, conflict-free IP addresses without requiring user intervention or administrator privileges.\n- **Multi-Device Support:** Allocates isolated `/29` subnets (8 IP addresses per device) supporting up to 16 concurrent USB devices without address collisions.\n- **Multicast Discovery Architecture:** Uses lightweight UDP multicast requests (`226.1.1.1:2000`) and unicast device replies (`port 2001`) for fast device discovery without brute-force subnet sweeps.\n- **Configurable Lease Times:** Supports rapid device reconnects without re-negotiation delays.\n\nFor complete technical specifications, subnet allocation tables, and discovery flow diagrams:\n\n- **Read the Full White Paper:** [Address Management and Device Discovery (Web)](address-management.html)\n- **Download Original PDF:** [Address Management and Device Discovery (PDF)](assets/Address_Management_and_Device_Discovery.pdf)",
+    "text": "Belcarra published a technical paper detailing USBLAN's built-in kernel-mode DHCP server (`/29` isolated subnets for up to 16 concurrent devices without admin privileges) and lightweight UDP multicast device discovery (`226.1.1.1:2000`).\n\n- **Web Edition:** [Address Management and Device Discovery](address-management.html)\n- **Original PDF:** [Address_Management_and_Device_Discovery.pdf](assets/Address_Management_and_Device_Discovery.pdf)",
     "url": "/#announcement-2015-03-address-management-and-device-discovery"
   },
   {
     "title": "USBLAN v2.4.11 Released",
     "date": "2014-05-01",
-    "text": "Belcarra announced USBLAN v2.4.11 and provided an evaluation-oriented release path.\n\nThe release emphasized practical integration behavior, including protocol selection and host-side deployment workflow expectations. For OEM teams, release updates like this are most useful when paired with direct validation in representative lab environments.\n\nAs with other USBLAN release milestones, the objective is predictable production behavior rather than feature novelty. Teams are encouraged to verify package deployment, protocol negotiation, and long-duration stability before rollout.\n\nSuggested validation scope for release adoption:\n- Initial install and update behavior.\n- Protocol interoperability for required device modes.\n- Sleep/resume and reconnect recovery.\n- Throughput and stability under sustained traffic.",
+    "text": "Belcarra released USBLAN v2.4.11 for Windows, introducing updated protocol handling and streamlined OEM installer packaging for multi-device USB networking deployments.",
     "url": "/#announcement-2014-05-usblan-v2-4-11-released"
-  },
-  {
-    "title": "Windows Embedded Standard 7",
-    "date": "2013-12-01",
-    "text": "Belcarra shared Windows Embedded Standard 7 guidance for USBLAN integration.\n\nEmbedded programs frequently operate under long maintenance windows and controlled update policies. In that context, USB networking support must be stable, reproducible, and straightforward to service across hardware revisions.\n\nThis announcement addressed deployment considerations for embedded host environments where predictable packaging and validation discipline are critical. It supports teams that continue to maintain legacy embedded deployments while planning migration to newer Windows baselines.\n\nEngineering focus areas:\n- Consistent driver package management across image variants.\n- Interoperability validation with target gadget/device firmware.\n- Clear field-service procedures for installation and recovery.",
-    "url": "/#announcement-2013-12-windows-embedded-standard-7"
   },
   {
     "title": "Microsoft Operating Systems, Versions and NDIS Versions",
     "date": "2013-06-01",
-    "text": "Belcarra published a mapping reference between Microsoft operating systems and NDIS versions.\n\nThis reference is useful when planning compatibility and deciding which behavior assumptions apply to a given host platform. Understanding NDIS-level differences helps engineering teams avoid invalid comparisons across Windows generations.\n\nFor USB networking programs, a clear OS-to-NDIS map improves triage quality and reduces confusion when evaluating reports from mixed customer environments.\n\nRecommended use:\n- Include the map in internal support runbooks.\n- Tie validation matrices to OS and NDIS expectations.\n- Use it when scoping minimum supported platform baselines.",
+    "text": "Belcarra published a reference mapping Windows OS releases to their underlying NDIS driver versions to help OEM engineering teams align target platform baselines and triage behavior across Windows generations.",
     "url": "/#announcement-2013-06-microsoft-operating-systems-versions-and-ndis-versions"
-  },
-  {
-    "title": "USB TestDrive",
-    "date": "2011-11-01",
-    "text": "Belcarra introduced USB TestDrive as a practical framework for evaluating USB networking behavior.\n\nThe intent is to reduce ramp-up time for teams that need to verify protocol functionality, host/device connectivity, and expected integration behavior quickly. A guided test setup gives engineering teams actionable data earlier in the design cycle.\n\nTestDrive-style evaluation is especially useful for pre-production decision points, where teams need to compare options and quantify risk before committing to a final architecture.\n\nTypical benefits:\n- Faster proof-of-concept and demo readiness.\n- Better early visibility into interoperability risks.\n- A reusable test baseline for ongoing regression checks.",
-    "url": "/#announcement-2011-11-usb-testdrive"
-  },
-  {
-    "title": "Data Transfer Rates RNDIS vs Belcarra USBLAN for Windows",
-    "date": "2011-09-01",
-    "text": "Belcarra published transfer-rate comparisons between Microsoft's RNDIS approach and Belcarra USBLAN.\n\nThe objective was to provide measured performance context for protocol and architecture decisions. Raw throughput is only one part of integration quality, but it remains important for products with strict data movement requirements.\n\nThese results help engineering teams reason about tradeoffs in protocol choice, framing behavior, and implementation details that can influence effective bandwidth over USB links.\n\nWhen applying comparison data, teams should validate on their own hardware, firmware, and workload profile before locking product assumptions.",
-    "url": "/#announcement-2011-09-rndis-vs-usblan-data-transfer-rates"
-  },
-  {
-    "title": "Microsoft's RNDIS vs Belcarra USBLAN for Windows - Deployment Costs",
-    "date": "2011-09-01",
-    "text": "Belcarra discussed deployment-cost implications when comparing RNDIS and USBLAN approaches.\n\nBeyond protocol mechanics, deployment complexity can drive significant engineering and operational cost over a product lifetime. Packaging, update flow, support burden, and field recovery procedures all contribute to total cost of ownership.\n\nThis post framed protocol selection as both a technical and program-management decision. Teams should account for long-term servicing overhead, not only initial bring-up effort.\n\nCost-sensitive evaluation criteria:\n- Integration and validation effort.\n- Support case complexity and mean time to resolution.\n- Update and rollback safety for field deployments.",
-    "url": "/#announcement-2011-09-rndis-vs-usblan-deployment-costs"
   },
   {
     "title": "Microsoft's RNDIS vs Belcarra USBLAN for Windows",
     "date": "2011-09-01",
-    "text": "Belcarra provided an overview comparison of Microsoft's RNDIS model and Belcarra USBLAN.\n\nThe post positioned the comparison around practical productization concerns: interoperability, deployment behavior, maintainability, and long-term support implications. This helps teams evaluate protocol strategy in the context of real OEM lifecycle demands.\n\nAs with all protocol choices, the right answer depends on host requirements, gadget capabilities, and support model constraints. A structured evaluation method is recommended before finalizing architecture.\n\nSuggested evaluation dimensions:\n- Functional interoperability across required host targets.\n- Performance under expected workload patterns.\n- Deployment complexity and operational risk.",
+    "text": "Belcarra published a comparison of Microsoft's RNDIS implementation and Belcarra USBLAN covering sustained data transfer rates, protocol framing efficiency, packaging overhead, and long-term OEM deployment costs.\n\nFor current protocol comparisons across CDC-NCM, CDC-EEM, CDC-ECM, and RNDIS, see the [USB Networking Protocols Guide](protocols.html).",
     "url": "/#announcement-2011-09-rndis-vs-usblan"
   },
   {
     "title": "USBLAN and Gadget EEM",
     "date": "2011-07-01",
-    "text": "Belcarra described interoperability between USBLAN and gadget-side CDC-EEM implementations.\n\nCDC-EEM can improve bus efficiency by allowing multi-frame behavior with a simplified control model. In practice, benefits depend on robust implementation on both host and device sides, including framing and transfer-boundary handling.\n\nThis update helped teams exploring EEM determine whether it matched their throughput and integration goals compared with alternative protocol modes.\n\nValidation guidance for EEM deployments:\n- Verify frame aggregation behavior under sustained load.\n- Test reconnect and error-recovery paths.\n- Confirm interoperability against your target host matrix.",
+    "text": "Belcarra documented host/gadget interoperability for USB CDC-EEM, highlighting multi-frame transfer behavior and frame-boundary validation for embedded microcontroller and Linux gadget implementations. See the [USB Networking Protocols Guide](protocols.html) for CDC-EEM specifications.",
     "url": "/#announcement-2011-07-usblan-and-gadget-eem"
-  },
-  {
-    "title": "Connecting to an Android Device",
-    "date": "2011-05-01",
-    "text": "Belcarra documented host-side connectivity patterns for Android devices over USB networking.\n\nFor development programs using Android-based targets, USB networking can simplify access during bring-up and lab validation, especially when traditional network infrastructure is unavailable or undesirable.\n\nThe post focused on practical steps to establish predictable host/device communication and reduce iteration time for developers and test engineers.\n\nTypical use cases:\n- Lab debugging and service integration.\n- Provisioning and validation workflows.\n- Controlled field-trial setups with direct USB connectivity.",
-    "url": "/#announcement-2011-05-connecting-to-an-android-device"
-  },
-  {
-    "title": "Linux Gadget VID/PID Patch for USBLAN Evaluation",
-    "date": "2011-05-01",
-    "text": "Belcarra provided a Linux gadget VID/PID patch to streamline USBLAN evaluation.\n\nMatching identifiers can materially affect host-side binding behavior during early testing. This patch was intended to remove unnecessary setup friction so teams could focus on protocol and system validation.\n\nFor engineering labs, standardizing VID/PID handling in evaluation images improves reproducibility and reduces setup variance across test benches.\n\nRecommended practice:\n- Track VID/PID changes in release notes.\n- Keep evaluation and production identifiers clearly separated.\n- Re-validate host binding whenever descriptors change.",
-    "url": "/#announcement-2011-05-linux-gadget-vid-pid-patch-for-usblan-evaluation"
   },
   {
     "title": "Linux Gadget EEM DEADBEEF Fix",
     "date": "2011-05-01",
-    "text": "Belcarra documented a Linux gadget CDC-EEM fix for a known framing/signature issue.\n\nLow-level protocol defects can appear as intermittent link failures, packet drops, or unstable throughput, which are difficult to triage without targeted fixes. This announcement provided guidance to stabilize evaluation environments affected by that issue.\n\nThe post is useful historical context for teams investigating legacy gadget implementations or comparing old and new behavior.\n\nDebugging priorities for similar issues:\n- Confirm framing correctness at transfer boundaries.\n- Capture reproducible traces before and after fixes.\n- Re-run regression tests across reconnect and power-state transitions.",
+    "text": "Belcarra documented a fix for a Linux USB gadget CDC-EEM framing issue (`0xDEADBEEF` sentinel handling) that caused intermittent packet drops and link instability during early evaluation and bring-up.",
     "url": "/#announcement-2011-05-linux-gadget-eem-deadbeef-fix"
-  },
-  {
-    "title": "Android Gingerbread Rowboat Project - Enable EEM",
-    "date": "2011-05-01",
-    "text": "Belcarra shared configuration guidance for enabling CDC-EEM in an Android Gingerbread Rowboat context.\n\nWhile platform generations have changed, the engineering pattern remains relevant: align gadget configuration, protocol selection, and host-side expectations so networking-over-USB behavior is deterministic.\n\nThis post served as a practical enablement note for teams customizing Android-based systems and validating protocol behavior in development builds.\n\nUse this as historical reference for:\n- Gadget protocol enablement workflow.\n- Legacy bring-up troubleshooting patterns.\n- Cross-checking older integration decisions during modernization.",
-    "url": "/#announcement-2011-05-android-gingerbread-rowboat-project-enable-eem"
   },
   {
     "title": "CDC-EEM vs CDC-ECM Protocols - Improvements in TCP Throughput",
     "date": "2011-02-01",
-    "text": "Belcarra compared CDC-EEM and CDC-ECM with emphasis on throughput behavior and implementation tradeoffs.\n\nCDC-EEM can offer efficiency benefits through multi-frame transfer behavior, while CDC-ECM remains a well-understood baseline in many environments. The right choice depends on your device constraints, host compatibility requirements, and validation capacity.\n\nThis comparison helps teams make protocol decisions grounded in measurable behavior rather than assumptions.\n\nRecommended selection workflow:\n- Define target host/device matrix.\n- Measure sustained transfer and reconnect behavior.\n- Compare support complexity and field-recovery outcomes.",
+    "text": "Belcarra published a throughput comparison between USB CDC-EEM and CDC-ECM, illustrating how CDC-EEM multi-frame packing improves TCP efficiency over USB links. See the [USB Networking Protocols Guide](protocols.html) for current protocol trade-offs.",
     "url": "/#announcement-2011-02-cdc-eem-vs-cdc-ecm-protocols"
-  },
-  {
-    "title": "Demo on Windows Update",
-    "date": "2011-01-01",
-    "text": "Belcarra announced USBLAN demo availability through Windows Update to simplify evaluation.\n\nProviding a standard distribution path lowers initial setup effort for developers and shortens time-to-first-test in lab environments. It also aligns with familiar enterprise deployment practices.\n\nFor OEM teams, easier access to evaluation packages can speed feasibility work and help stakeholders validate networking-over-USB behavior earlier in the product cycle.\n\nTeams using this path should still perform full integration validation with their own hardware, firmware, and production deployment assumptions.",
-    "url": "/#announcement-2011-01-demo-on-windows-update"
   }
 ];

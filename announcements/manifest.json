@@ -35,11 +35,6 @@
     "file": "2019-11-microchip-pic32mz-network-over-usb-demo.md"
   },
   {
-    "title": "Beaglebone USB TestDrive",
-    "date": "2016-08-01",
-    "file": "2016-08-beaglebone-usb-testdrive.md"
-  },
-  {
     "title": "Address Management and Device Discovery",
     "date": "2015-03-01",
     "file": "2015-03-address-management-and-device-discovery.md"
@@ -50,29 +45,9 @@
     "file": "2014-05-usblan-v2-4-11-released.md"
   },
   {
-    "title": "Windows Embedded Standard 7",
-    "date": "2013-12-01",
-    "file": "2013-12-windows-embedded-standard-7.md"
-  },
-  {
     "title": "Microsoft Operating Systems, Versions and NDIS Versions",
     "date": "2013-06-01",
     "file": "2013-06-microsoft-operating-systems-versions-and-ndis-versions.md"
-  },
-  {
-    "title": "USB TestDrive",
-    "date": "2011-11-01",
-    "file": "2011-11-usb-testdrive.md"
-  },
-  {
-    "title": "Data Transfer Rates RNDIS vs Belcarra USBLAN for Windows",
-    "date": "2011-09-01",
-    "file": "2011-09-rndis-vs-usblan-data-transfer-rates.md"
-  },
-  {
-    "title": "Microsoft's RNDIS vs Belcarra USBLAN for Windows - Deployment Costs",
-    "date": "2011-09-01",
-    "file": "2011-09-rndis-vs-usblan-deployment-costs.md"
   },
   {
     "title": "Microsoft's RNDIS vs Belcarra USBLAN for Windows",
@@ -85,33 +60,13 @@
     "file": "2011-07-usblan-and-gadget-eem.md"
   },
   {
-    "title": "Connecting to an Android Device",
-    "date": "2011-05-01",
-    "file": "2011-05-connecting-to-an-android-device.md"
-  },
-  {
-    "title": "Linux Gadget VID/PID Patch for USBLAN Evaluation",
-    "date": "2011-05-01",
-    "file": "2011-05-linux-gadget-vid-pid-patch-for-usblan-evaluation.md"
-  },
-  {
     "title": "Linux Gadget EEM DEADBEEF Fix",
     "date": "2011-05-01",
     "file": "2011-05-linux-gadget-eem-deadbeef-fix.md"
   },
   {
-    "title": "Android Gingerbread Rowboat Project - Enable EEM",
-    "date": "2011-05-01",
-    "file": "2011-05-android-gingerbread-rowboat-project-enable-eem.md"
-  },
-  {
     "title": "CDC-EEM vs CDC-ECM Protocols - Improvements in TCP Throughput",
     "date": "2011-02-01",
     "file": "2011-02-cdc-eem-vs-cdc-ecm-protocols.md"
-  },
-  {
-    "title": "Demo on Windows Update",
-    "date": "2011-01-01",
-    "file": "2011-01-demo-on-windows-update.md"
   }
 ]
