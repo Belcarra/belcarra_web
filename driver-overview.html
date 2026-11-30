@@ -177,7 +177,8 @@
       <h2>Operational model</h2>
       <ul>
         <li>For each connected device instance, USBLAN creates a Layer 2 network interface over USB transfer frames.</li>
-        <li>Turnkey nested installation kits make USBLAN simple to use for OEMs and for their end customers, supporting branded pre-installation and silent deployment.</li>
+        <li><strong>Single Unified OEM Package:</strong> One Microsoft-signed OEM kit covers Windows 10 (AMD64), Windows 11 (AMD64 and ARM64), and all four supported protocols (CDC-NCM, CDC-EEM, CDC-ECM, and RNDIS) in a single delivery.</li>
+        <li><strong>Embedded Distributable End-User Kit:</strong> Included inside the OEM package is a standalone, OEM-branded installer kit (with its own independent SPDX SBOM and verification manifest) ready for end-user distribution, pre-installation, or silent deployment.</li>
         <li>Plug-and-play installation from a local driver store or Windows Update (based on kit configuration).</li>
         <li>Optional built-in DHCP service to coordinate host/device IPv4 addressing on point-to-point USB segments (see <a href="address-management.html"><strong>Address Management</strong></a>).</li>
         <li>Supports composite devices by matching the interface (MI) for the network sub-function.</li>
@@ -196,7 +197,7 @@
       <ul>
         <li><strong>Use Your Organization's VID/PID:</strong> If your company already owns an official USB-IF Vendor ID, Belcarra customizes the driver INF package with your VID and designated PID(s).</li>
         <li><strong>Belcarra PID Allocation (Cost Savings):</strong> If your organization does not own a Vendor ID, Belcarra can allocate a dedicated Product ID (PID) under Belcarra's official USB-IF Vendor ID for your product. This eliminates the expense of purchasing a standalone Vendor ID from USB.org, saving licensees considerable funds and administrative overhead.</li>
-        <li><strong>Turnkey OEM Driver Packaging:</strong> Belcarra integrates the assigned IDs into Microsoft-signed Windows INF packages, ensuring seamless, branded plug-and-play installation on Windows 11 (AMD64 and ARM64) and Windows 10 (AMD64).</li>
+        <li><strong>Turnkey OEM Driver Packaging:</strong> Belcarra integrates the assigned IDs into a single Microsoft-signed OEM package covering Windows 11 (AMD64 and ARM64), Windows 10 (AMD64), and all supported protocols, with an embedded, branded end-user kit for seamless plug-and-play installation.</li>
       </ul>
     </div>
   </main>
