@@ -766,7 +766,7 @@
         })
       ).then(function (items) {
         announcementsRoot.innerHTML = "";
-        var INITIAL_VISIBLE_COUNT = 5;
+        var INITIAL_VISIBLE_COUNT = 4;
         var hasHashTarget = window.location.hash.startsWith("#announcement-");
         var hashTargetId = hasHashTarget ? window.location.hash.slice(1) : null;
         var isExpanded = false;

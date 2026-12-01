@@ -90,7 +90,7 @@
   <main>
     <section class="hero">
       <div class="wrap">
-        <div class="eyebrow">Turnkey USB Networking Drivers for Hardware OEMs • Windows 11 AMD64 and ARM64</div>
+        <p class="hero-kicker">USB Networking Drivers for Hardware OEMs &middot; Windows 11 AMD64, ARM64 &amp; Windows 10</p>
         <h1>Production-Grade USB Networking for Your Device</h1>
         <p class="lead">Accelerate hardware time-to-market with Belcarra USBLAN. We provide production-proven, Microsoft-signed Windows networking drivers that give your smart devices and IoT hardware instant Ethernet connectivity—without requiring administrative rights for your end users.</p>
         <div class="hero-actions">
@@ -100,120 +100,109 @@
       </div>
     </section>
 
+    <!-- Recent Industry & Regulatory News -->
+    <section class="section news-section" id="recent-news" aria-label="Recent Industry and Regulatory News">
+      <div class="wrap">
+        <h2>Recent Industry &amp; Regulatory News</h2>
+        <div class="news-grid" style="margin-top: 1.1rem;">
+          <article class="news-item">
+            <p class="news-kicker">European Union &middot; Effective December 11, 2027</p>
+            <h3>EU Cyber Resilience Act (CRA): Full Product-Level Compliance</h3>
+            <p>From <strong>December 11, 2027</strong>, the European Union's Cyber Resilience Act becomes fully applicable, marking the shift from early vulnerability reporting obligations to full, mandatory product-level compliance across the EU market. Manufacturers placing hardware or software with digital elements in the EU must maintain documented component inventories (SBOMs), vulnerability-handling processes, and security updates throughout the product support period.</p>
+            <a href="https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act" target="_blank" rel="noopener noreferrer" class="news-link">European Commission: Cyber Resilience Act Policy →</a>
+          </article>
+          <article class="news-item">
+            <p class="news-kicker">Microsoft Hardware Certification &middot; 2027 Windows Release</p>
+            <h3>Microsoft Driver Submission SBOM Requirements (SPDX 3.0.1)</h3>
+            <p>Microsoft announced that applicable WHCP driver submissions—covering both HLK-certified and attestation-signed packages—for the <strong>2027 Windows client and server release and later</strong> will require a valid <strong>SPDX 3.0.1</strong> Software Bill of Materials. Hardware Lab Kit (HLK) packaging and Hardware Dev Center (HDC) submission workflows will validate SBOM presence and schema completeness prior to Microsoft signing.</p>
+            <a href="https://techcommunity.microsoft.com/blog/windows-hardware-certification/sbom-requirements-for-applicable-driver-submissions-beginning-with-the-windows-r/4566674" target="_blank" rel="noopener noreferrer" class="news-link">Microsoft Blog: Driver Submission SBOM Requirements →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Why Hardware OEMs Choose Belcarra -->
     <section class="section">
       <div class="wrap">
         <h2>Why Hardware OEMs Choose Belcarra</h2>
-        <p class="section-intro">Trusted by leading device manufacturers to eliminate driver development risk and deliver frictionless customer connectivity.</p>
-        <div class="feature-grid feature-grid-2x2" style="margin-top: 1.2rem;">
+        <p class="section-intro">Trusted for over 20 years across millions of shipped devices to eliminate kernel-driver development risk.</p>
+        <div class="feature-grid feature-grid-2x2" style="margin-top: 1.5rem;">
           <div class="feature-box">
             <h3>Zero-Privilege End-User Access</h3>
-            <p>Traditional serial (COM) ports require custom software and elevated permissions. Belcarra provides a standard Ethernet interface over USB, allowing your customers to configure devices via any web browser (<code>http://192.168.x.x</code>) without needing IT administrator privileges.</p>
+            <p>Traditional serial (COM) ports require custom software and elevated permissions. Belcarra provides a standard Ethernet interface over USB, letting customers configure devices in any browser (<code>http://192.168.x.x</code>) without IT administrator privileges.</p>
           </div>
           <div class="feature-box">
-            <h3>Full Windows 11 AMD64 and ARM64 Native</h3>
-            <p>Tested, optimized, and signed for modern Windows 11 on both ARM64 (Qualcomm Snapdragon X Elite, Microsoft Surface Pro) and AMD64 (x64), alongside Windows 10 (AMD64) support.</p>
+            <h3>Single Unified OEM Package</h3>
+            <p>One Microsoft-signed OEM kit covers Windows 10 (AMD64), Windows 11 (AMD64 &amp; ARM64), and all supported protocols, with a branded, distributable end-user installer kit embedded inside—eliminating per-OS or per-protocol driver splits.</p>
           </div>
           <div class="feature-box">
-            <h3>Turnkey Kits and Supply Chain Integrity</h3>
-            <p>Delivered as a <strong>single unified OEM package</strong> covering Windows 10 (AMD64), Windows 11 (AMD64 &amp; ARM64), and all supported protocols, with your branded, distributable end-user installer kit embedded inside. Both the OEM package and embedded end-user kit include independent SPDX Software Bills of Materials (SBOMs) to support supply chain documentation for evolving frameworks such as the <strong>EU Cyber Resilience Act (CRA)</strong> and <strong>US Executive Order 14028</strong>.</p>
+            <h3>Multi-Protocol &amp; Composite Flexibility</h3>
+            <p>Auto-detects and supports CDC-NCM (multi-frame aggregation), CDC-EEM (microcontrollers), CDC-ECM, and RNDIS, co-existing cleanly with serial (CDC-ACM), audio, or mass storage sub-functions over a single USB cable.</p>
           </div>
           <div class="feature-box">
-            <h3>Multi-Protocol and Composite Flexibility</h3>
-            <p>Auto-detects and supports CDC-NCM (multi-frame aggregation), CDC-EEM (microcontrollers), CDC-ECM, and RNDIS. Co-exists seamlessly with serial (CDC-ACM), audio, or mass storage sub-functions.</p>
+            <h3>License vs. In-House Engineering</h3>
+            <p>Avoid upwards of $200,000 in specialized NDIS kernel development, annual EV code-signing certificates, WHCP submissions, and ongoing OS/ARM64 maintenance—backed by direct access to Belcarra driver architects.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Commercial Advantages: Build vs. License -->
+    <!-- Supply Chain Integrity and Regulatory Readiness -->
     <section class="section section-alt">
       <div class="wrap">
-        <div class="stack-cards">
-          <article class="card card-challenge">
-            <h2>The Challenge of In-House Drivers</h2>
-            <ul>
-              <li><strong>High Engineering Expense:</strong> Custom Windows kernel-mode driver development typically costs upwards of $200,000 in specialized engineering time.</li>
-              <li><strong>Signing and Verification Overhead:</strong> Complex Microsoft Hardware Developer Center submission workflows, annual EV code-signing certificates, and ongoing driver validation requirements.</li>
-              <li><strong>Maintenance Burden:</strong> Continuous OS update testing, breaking kernel changes, and porting to emerging ARM64 chipsets.</li>
-            </ul>
-          </article>
-          <article class="card card-advantage">
-            <h2>The Belcarra Advantage</h2>
-            <ul>
-              <li><strong>Immediate Drop-in Deployment:</strong> Production-proven technology delivered as a single OEM package covering Windows 10, Windows 11 (AMD64 &amp; ARM64), and all supported protocols, with a branded, distributable end-user kit embedded inside.</li>
-              <li><strong>Microsoft-Signed &amp; Supply-Chain Ready:</strong> Turnkey Microsoft-signed packages with independent SPDX SBOMs and signed integrity manifests to support your conformity work around evolving standards like the EU Cyber Resilience Act (CRA) and NTIA guidelines.</li>
-              <li><strong>Direct Engineering Support:</strong> Direct access to Belcarra driver architects for fast prototype bring-up and custom hardware integration.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Secure Development, Delivery, and Supply Chain Readiness -->
-    <section class="section">
-      <div class="wrap">
-        <h2>Secure Development, Delivery, and Supply Chain Readiness</h2>
-        <p class="section-intro">Providing signed binaries, SPDX SBOMs, and verifiable release records to support OEMs preparing for evolving frameworks such as the EU Cyber Resilience Act (CRA) and US Executive Order 14028 / NTIA guidelines.</p>
+        <h2>Supply Chain Integrity &amp; Regulatory Readiness</h2>
+        <p class="section-intro">Supporting OEM preparation for the <strong>EU Cyber Resilience Act (CRA)</strong>—fully applicable from <strong>December 11, 2027</strong>—alongside <strong>Microsoft's 2027 driver submission SPDX 3.0.1 SBOM requirements</strong> and US Executive Order 14028 / NTIA guidelines.</p>
         <div class="compliance-grid" style="margin-top: 1.5rem;">
           <div class="compliance-item">
-            <span class="compliance-badge">SPDX SBOMs</span>
+            <span class="compliance-kicker">01. SPDX SBOMs</span>
             <h3>Independent Software Bills of Materials</h3>
-            <p>Each single OEM delivery kit and its embedded, distributable end-user installer package feature independent SPDX-standard SBOMs, giving device manufacturers machine-readable component inventories to support vulnerability tracking and conformity preparation.</p>
+            <p>Each unified OEM delivery kit and its embedded distributable end-user installer include independent SPDX-standard SBOMs, giving device manufacturers machine-readable component inventories for vulnerability tracking and conformity preparation.</p>
           </div>
           <div class="compliance-item">
-            <span class="compliance-badge">Dual-Layer Integrity</span>
-            <h3>Cryptographic Package Signing and Verification</h3>
-            <p>DigiCert-signed integrity catalogs and SHA-256 manifests verify authentic binaries and prevent tampering. OEMs can verify kits instantly using our client-side cryptographic verifier or Windows PowerShell scripts.</p>
+            <span class="compliance-kicker">02. Dual-Layer Integrity</span>
+            <h3>Cryptographic Signing &amp; Verification</h3>
+            <p>DigiCert-signed integrity catalogs and SHA-256 manifests verify authentic binaries and prevent tampering. OEMs can verify kits immediately using our browser cryptographic verifier or Windows PowerShell scripts.</p>
           </div>
           <div class="compliance-item">
-            <span class="compliance-badge">Immutable Build Hashes</span>
-            <h3>Immutable Release Archiving and Symbols</h3>
-            <p>Master driver binaries and matching debugging symbols (<code>.pdb</code>) are permanently archived in immutable storage, cryptographically linking customer kits to verified master build records.</p>
+            <span class="compliance-kicker">03. Immutable Archives</span>
+            <h3>Permanent Build &amp; Symbol Records</h3>
+            <p>Master driver binaries and matching debugging symbols (<code>.pdb</code>) are permanently archived in immutable storage, cryptographically linking delivered customer kits to verified master builds.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- Promotional Callout: Evaluation Kit -->
-    <section class="section section-alt">
+    <section class="section">
       <div class="wrap">
         <div class="promo-card">
           <h2>Evaluate Belcarra USBLAN on Your Hardware</h2>
-          <p>Accelerate your development cycle. Request an OEM Demonstration Driver Kit—including driver binaries, customized sample INFs, test utilities, and direct engineering guidance during prototype bring-up. The demo runs for 30 minutes per session, after which the device must be replugged to reset.</p>
+          <p>Request an OEM Demonstration Driver Kit—including driver binaries, customized sample INFs, test utilities, and direct engineering guidance during prototype bring-up. The demo runs for 30 minutes per session, after which the device must be replugged to reset.</p>
           <a href="evaluation-request.html" class="btn btn-white">Request an OEM Evaluation Kit →</a>
         </div>
       </div>
     </section>
 
     <!-- Announcements -->
-    <section class="section">
+    <section class="section section-alt" id="announcements-section">
       <div class="wrap">
         <h2>Announcements and Release Notes</h2>
-        <p class="section-intro">Latest engineering updates, driver releases, and technical announcements.</p>
+        <p class="section-intro">Latest engineering updates, regulatory milestones, and driver releases.</p>
         <div id="announcements" class="announcement-list" aria-live="polite"></div>
       </div>
     </section>
 
     <!-- Technology Partners and Ecosystem -->
-    <section class="section section-alt" id="partners">
+    <section class="section" id="partners">
       <div class="wrap">
-        <h2>Technology and Ecosystem Partners</h2>
-        <p class="section-intro">Collaborating with global embedded software, IoT, and operating system engineering leaders.</p>
-        <div class="partner-grid" style="margin-top: 1.4rem;">
-          <article class="partner-card">
-            <div class="partner-header">
-              <span class="partner-badge">Japan and Asia-Pacific Partner</span>
-              <h3>Lineo Solutions, Inc.</h3>
-              <p class="partner-meta">Embedded Linux • IoT Engineering • Yocto Project Services</p>
-            </div>
-            <p class="partner-desc">
-              Lineo Solutions (リネオソリューションズ株式会社) is a premier embedded Linux engineering firm and Belcarra's long-standing technology and distribution partner in Japan and the Asia-Pacific region. Lineo provides technical consulting, kernel integration, and system software support for OEMs deploying Belcarra USBLAN networking technology across embedded Linux platforms and smart connected devices.
-            </p>
-            <div class="partner-actions">
-              <a href="https://www.lineo.co.jp/" target="_blank" rel="noopener noreferrer" class="partner-link">Visit Lineo Solutions (lineo.co.jp) →</a>
-            </div>
-          </article>
+        <h2>Technology &amp; Ecosystem Partners</h2>
+        <div class="partner-feature">
+          <p class="partner-kicker">Japan &amp; Asia-Pacific Partner &middot; Embedded Linux &middot; Yocto Project Services</p>
+          <h3>Lineo Solutions, Inc.</h3>
+          <p class="partner-desc">
+            Lineo Solutions (リネオソリューションズ株式会社) is a premier embedded Linux engineering firm and Belcarra's long-standing technology and distribution partner in Japan and the Asia-Pacific region, providing kernel integration and system software support for OEMs deploying USBLAN across embedded Linux devices.
+          </p>
+          <a href="https://www.lineo.co.jp/" target="_blank" rel="noopener noreferrer" class="partner-link">Visit Lineo Solutions (lineo.co.jp) →</a>
         </div>
       </div>
     </section>

@@ -88,24 +88,59 @@
         <img src="assets/belcarra-logo.png" alt="Belcarra Technologies Logo" class="contact-logo" width="148" height="141">
         <div>
           <p><strong>Belcarra Technologies (2005) Corp.</strong><br>
-          For OEM licensing, evaluation kits, partner engineering, and security disclosures, submit an inquiry using the form below.</p>
+          For OEM licensing, evaluation kits, partner engineering, and security disclosures, review the checklists below and then submit an inquiry using the form at the bottom of the page.</p>
           <p class="contact-notice">Inquiries are delivered to <strong>info@belcarra.com</strong> (OEM licensing and partner engineering) or <strong>security@belcarra.com</strong> (security and vulnerability disclosures).</p>
-          <p style="margin: 0.45rem 0 0; font-size: 0.9rem; color: #445565;">Using a device from one of our hardware partners? Your device manufacturer provides tailored drivers and product support for your specific hardware. Security concerns can always be sent directly to <strong>security@belcarra.com</strong> below.</p>
+          <p style="margin: 0.45rem 0 0; font-size: 0.9rem; color: #445565;">Using a device from one of our hardware partners? Your device manufacturer provides tailored drivers and product support for your specific hardware. Security concerns can always be sent directly to <strong>security@belcarra.com</strong> using the form below.</p>
         </div>
       </div>
 
-      <!-- Distinct Evaluation Driver Callout -->
-      <div class="card" style="background: #f0f7ff; border-color: #bcdbfc; margin-bottom: 1.5rem; padding: 1.2rem 1.35rem; max-width: 620px;">
-        <h3 style="margin: 0 0 0.35rem; font-size: 1.15rem; color: #123250;">Looking for an OEM Evaluation Driver Kit?</h3>
-        <p style="margin: 0 0 0.85rem; font-size: 0.92rem; color: #334155; line-height: 1.5;">
-          Hardware device teams evaluating Windows USB networking can use our dedicated evaluation driver request form to specify USB Vendor/Product IDs (VID/PID), protocols (NCM, EEM, ECM, RNDIS), and DHCP service requirements.
-        </p>
-        <a href="evaluation-request.html" class="btn btn-primary" style="font-size: 0.88rem; padding: 0.5rem 1.1rem;">Go to Evaluation Driver Request Form →</a>
+      <h2>Inquiry Checklists</h2>
+      <p>To help our engineering team review and respond to your request efficiently, please choose the matching category and include these details in your inquiry:</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Commercial Licensing and Evaluation</h3>
+          <ul>
+            <li>Company name and hardware product context</li>
+            <li>Target Windows platform (Windows 11 amd64 or arm64; Windows 10 amd64)</li>
+            <li>Required USB networking protocol (CDC-NCM, CDC-EEM, CDC-ECM, RNDIS)</li>
+            <li>Deployment requirements and evaluation schedule</li>
+            <li>Any specific Microsoft driver signing or compliance constraints</li>
+          </ul>
+          <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px solid #d7e3ee;">
+            <p style="margin: 0 0 0.65rem; font-size: 0.9rem; color: #334155; line-height: 1.45;">
+              <strong>Need an OEM Evaluation Driver Kit?</strong> Use our dedicated evaluation form to specify your USB VID/PID, protocols, and DHCP settings.
+            </p>
+            <a href="evaluation-request.html" class="btn btn-primary" style="font-size: 0.88rem; padding: 0.5rem 1.1rem;">Go to Evaluation Driver Request Form →</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>OEM Partner Support and Integration</h3>
+          <p style="margin-bottom: 0.5rem; font-size: 0.88rem; color: #445565;">For hardware OEM and evaluation teams (device owners should reach out to their hardware manufacturer for product-specific help):</p>
+          <ul>
+            <li>Host Windows version/build and architecture (amd64 or arm64)</li>
+            <li>USBLAN driver package version and INF configuration</li>
+            <li>Device USB controller, firmware version, and protocol mode</li>
+            <li>Composite USB interface numbering and configuration</li>
+            <li>Observed behavior, error codes (e.g., Code 10, 28, 43), and reproduction steps or logs</li>
+          </ul>
+        </div>
       </div>
 
-      <div class="contact-form-card">
+      <div class="card" style="margin-top: 1rem;">
+        <h3>Security and Vulnerability Disclosures</h3>
+        <p style="margin-bottom: 0.5rem; font-size: 0.92rem;">Open to researchers, partners, and device users alike—select <strong>security@belcarra.com</strong> in the <strong>Send To</strong> menu in the form below.</p>
+        <ul>
+          <li>Detailed description of the issue and affected driver or software version</li>
+          <li>Step-by-step reproduction instructions or proof of concept</li>
+          <li>Impact assessment and any coordinated disclosure timeline expectations</li>
+        </ul>
+      </div>
+
+      <div class="contact-form-card" id="send-inquiry">
         <h2>Send an Inquiry</h2>
-        <p class="section-intro">Complete the form below to reach the Belcarra engineering and licensing team. Refer to the checklists below for suggested details to include.</p>
+        <p class="section-intro">Complete the form below to reach the Belcarra engineering and licensing team, including the relevant details from the checklists above.</p>
 
         <form id="contact-form" class="contact-form" action="/api/contact" method="POST">
           <div class="form-row">
@@ -140,7 +175,7 @@
 
           <div class="form-group">
             <label for="contact-message" class="form-label">Message Details <span class="required">*</span></label>
-            <textarea id="contact-message" name="message" maxlength="10000" class="form-control" rows="3" required placeholder="Please include details from the checklists below (platform, USB protocol, device context, and timeline)..."></textarea>
+            <textarea id="contact-message" name="message" maxlength="10000" class="form-control" rows="4" required placeholder="Please include details from the checklists above (platform, USB protocol, device context, and timeline)..."></textarea>
           </div>
 
           <div class="contact-honeypot" aria-hidden="true">
@@ -160,44 +195,6 @@
           </div>
         </form>
       </div>
-
-      <h2>Inquiry Checklists</h2>
-      <p>To help our engineering team review and respond to your request efficiently, please include the relevant details in your <strong>Message Details</strong> above:</p>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>Commercial Licensing and Evaluation</h3>
-          <ul>
-            <li>Company name and hardware product context</li>
-            <li>Target Windows platform (Windows 11 amd64 or arm64; Windows 10 amd64)</li>
-            <li>Required USB networking protocol (CDC-NCM, CDC-EEM, CDC-ECM, RNDIS)</li>
-            <li>Deployment requirements and evaluation schedule</li>
-            <li>Any specific Microsoft driver signing or compliance constraints</li>
-          </ul>
-        </div>
-
-        <div class="card">
-          <h3>OEM Partner Support and Integration</h3>
-          <p style="margin-bottom: 0.5rem; font-size: 0.88rem; color: #445565;">For hardware OEM and evaluation teams (device owners should reach out to their hardware manufacturer for product-specific help):</p>
-          <ul>
-            <li>Host Windows version/build and architecture (amd64 or arm64)</li>
-            <li>USBLAN driver package version and INF configuration</li>
-            <li>Device USB controller, firmware version, and protocol mode</li>
-            <li>Composite USB interface numbering and configuration</li>
-            <li>Observed behavior, error codes (e.g., Code 10, 28, 43), and reproduction steps or logs</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="card" style="margin-top: 1rem;">
-        <h3>Security and Vulnerability Disclosures</h3>
-        <p style="margin-bottom: 0.5rem; font-size: 0.92rem;">Open to researchers, partners, and device users alike—select <strong>security@belcarra.com</strong> in the <strong>Send To</strong> menu above.</p>
-        <ul>
-          <li>Detailed description of the issue and affected driver or software version</li>
-          <li>Step-by-step reproduction instructions or proof of concept</li>
-          <li>Impact assessment and any coordinated disclosure timeline expectations</li>
-        </ul>
-      </div>
     </div>
   </main>
 
@@ -209,7 +206,7 @@
         <a href="faq.html">FAQ</a>
         <a href="contact-us.html">Contact Us</a>
       </nav>
-      <p>© <span id="year"></span> Belcarra Technologies (2005) Corp. &bull; Page Version: <span class="page-version">2026.11.12</span></p>
+      <p>© <span id="year"></span> Belcarra Technologies (2005) Corp. &bull; Page Version: <span class="page-version">2026.12.01</span></p>
       <p>USB networking solutions for OEM engineering organizations.</p>
     </div>
   </footer>
