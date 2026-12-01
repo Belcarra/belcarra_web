@@ -57,6 +57,57 @@
       .replace(/`([^`]+)`/g, "<code>$1</code>");
   }
 
+  var turnstileMeta = document.querySelector('meta[name="turnstile-site-key"]');
+  var turnstileSiteKey = turnstileMeta ? (turnstileMeta.getAttribute("content") || "").trim() : "";
+  var turnstileCallbacks = [];
+  var turnstileScriptLoading = false;
+
+  function mountTurnstile(slotEl, onReady) {
+    if (!turnstileSiteKey || !slotEl) return;
+    function renderWidget() {
+      if (!window.turnstile || typeof window.turnstile.render !== "function") return;
+      var widgetId = window.turnstile.render(slotEl, {
+        sitekey: turnstileSiteKey,
+        theme: "light",
+      });
+      onReady(widgetId);
+    }
+    if (window.turnstile) {
+      renderWidget();
+      return;
+    }
+    turnstileCallbacks.push(renderWidget);
+    if (!turnstileScriptLoading) {
+      turnstileScriptLoading = true;
+      window.__belcarraTurnstileReady = function () {
+        while (turnstileCallbacks.length > 0) {
+          var cb = turnstileCallbacks.shift();
+          cb();
+        }
+      };
+      var script = document.createElement("script");
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=__belcarraTurnstileReady";
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+  }
+
+  function getTurnstileToken(formEl, widgetId) {
+    if (!turnstileSiteKey) return "";
+    if (window.turnstile && widgetId !== null && typeof window.turnstile.getResponse === "function") {
+      return window.turnstile.getResponse(widgetId) || "";
+    }
+    var hidden = formEl.querySelector('input[name="cf-turnstile-response"]');
+    return hidden ? hidden.value : "";
+  }
+
+  function resetTurnstile(widgetId) {
+    if (window.turnstile && widgetId !== null && typeof window.turnstile.reset === "function") {
+      window.turnstile.reset(widgetId);
+    }
+  }
+
   // Contact form: the server chooses between two fixed recipient addresses.
   var contactForm = document.getElementById("contact-form");
   var contactStatus = document.getElementById("contact-status");
@@ -64,6 +115,12 @@
   var contactSubmitText = document.getElementById("contact-submit-text");
 
   if (contactForm && contactStatus && contactSubmit) {
+    var contactLoadedAt = Date.now();
+    var contactTurnstileId = null;
+    mountTurnstile(document.getElementById("contact-turnstile"), function (id) {
+      contactTurnstileId = id;
+    });
+
     contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
 
@@ -82,11 +139,20 @@
         subject: subjectInput ? subjectInput.value.trim() : "",
         message: messageInput ? messageInput.value.trim() : "",
         website: document.getElementById("contact-website").value,
+        form_started_at: contactLoadedAt,
+        cf_turnstile_response: getTurnstileToken(contactForm, contactTurnstileId),
       };
 
       if (!payload.email || !payload.message) {
         contactStatus.className = "form-status form-status-error";
         contactStatus.textContent = "Please fill in all required fields (email and message).";
+        contactStatus.style.display = "block";
+        return;
+      }
+
+      if (turnstileSiteKey && !payload.cf_turnstile_response) {
+        contactStatus.className = "form-status form-status-error";
+        contactStatus.textContent = "Please complete the verification check before sending.";
         contactStatus.style.display = "block";
         return;
       }
@@ -115,12 +181,14 @@
           if (contactSubmitText) {
             contactSubmitText.textContent = "Send Message";
           }
+          resetTurnstile(contactTurnstileId);
 
           if (result.ok && result.data && result.data.success) {
             contactStatus.className = "form-status form-status-success";
             contactStatus.textContent = result.data.message || "Thank you. Your message has been sent successfully.";
             contactStatus.style.display = "block";
             contactForm.reset();
+            contactLoadedAt = Date.now();
           } else {
             contactStatus.className = "form-status form-status-error";
             contactStatus.textContent = (result.data && result.data.error) ?
@@ -134,6 +202,7 @@
           if (contactSubmitText) {
             contactSubmitText.textContent = "Send Message";
           }
+          resetTurnstile(contactTurnstileId);
           contactStatus.className = "form-status form-status-error";
           contactStatus.textContent = "Network error submitting form. Please verify your connection or try again.";
           contactStatus.style.display = "block";
@@ -148,6 +217,12 @@
   var evalSubmitText = document.getElementById("eval-submit-text");
 
   if (evalForm && evalStatus && evalSubmit) {
+    var evalLoadedAt = Date.now();
+    var evalTurnstileId = null;
+    mountTurnstile(document.getElementById("eval-turnstile"), function (id) {
+      evalTurnstileId = id;
+    });
+
     var vidChoiceOwn = document.getElementById("vid-choice-own");
     var vidChoiceTest = document.getElementById("vid-choice-test");
     var vidPidInputs = document.getElementById("vid-pid-inputs");
@@ -209,16 +284,32 @@
         target_os: osList.join(", "),
         protocols: protoList.join(", "),
         vid_choice: vidRadio ? vidRadio.value : "Own USB-IF VID and allocated PID(s)",
-        vid: vidInput ? vidInput.value.trim() : "",
-        pid: pidInput ? pidInput.value.trim() : "",
+        vid: (vidChoiceTest && vidChoiceTest.checked) ? "" : (vidInput ? vidInput.value.trim() : ""),
+        pid: (vidChoiceTest && vidChoiceTest.checked) ? "" : (pidInput ? pidInput.value.trim() : ""),
         dhcp_choice: dhcpRadio ? dhcpRadio.value : "Enabled",
-        dhcp_subnet: subnetInput ? subnetInput.value.trim() : "169.254.1.1",
+        dhcp_subnet: (dhcpChoiceDisabled && dhcpChoiceDisabled.checked) ? "" : (subnetInput ? subnetInput.value.trim() : "169.254.1.1"),
         website: document.getElementById("eval-website") ? document.getElementById("eval-website").value : "",
+        form_started_at: evalLoadedAt,
+        cf_turnstile_response: getTurnstileToken(evalForm, evalTurnstileId),
       };
 
       if (!payload.name || !payload.position || !payload.email || !payload.company || !payload.subject || !payload.message) {
         evalStatus.className = "form-status form-status-error";
         evalStatus.textContent = "Please fill in all required fields (name, position, email, company, project name, and message).";
+        evalStatus.style.display = "block";
+        return;
+      }
+
+      if (osList.length === 0 || protoList.length === 0) {
+        evalStatus.className = "form-status form-status-error";
+        evalStatus.textContent = "Please select at least one target Windows OS and one USB networking protocol.";
+        evalStatus.style.display = "block";
+        return;
+      }
+
+      if (turnstileSiteKey && !payload.cf_turnstile_response) {
+        evalStatus.className = "form-status form-status-error";
+        evalStatus.textContent = "Please complete the verification check before submitting.";
         evalStatus.style.display = "block";
         return;
       }
@@ -247,12 +338,14 @@
           if (evalSubmitText) {
             evalSubmitText.textContent = "Submit Evaluation Driver Request →";
           }
+          resetTurnstile(evalTurnstileId);
 
           if (result.ok && result.data && result.data.success) {
             evalStatus.className = "form-status form-status-success";
             evalStatus.textContent = result.data.message || "Thank you. Your evaluation request has been submitted successfully.";
             evalStatus.style.display = "block";
             evalForm.reset();
+            evalLoadedAt = Date.now();
             updateEvalToggles();
           } else {
             evalStatus.className = "form-status form-status-error";
@@ -267,6 +360,7 @@
           if (evalSubmitText) {
             evalSubmitText.textContent = "Submit Evaluation Driver Request →";
           }
+          resetTurnstile(evalTurnstileId);
           evalStatus.className = "form-status form-status-error";
           evalStatus.textContent = "Network error submitting request. Please verify your connection or email info@belcarra.com.";
           evalStatus.style.display = "block";

@@ -6,6 +6,7 @@
   <title>OEM Evaluation Driver Request | Belcarra USBLAN</title>
   <meta name="description" content="Request a Belcarra USBLAN OEM Evaluation Driver Kit for Windows 11 (AMD64/ARM64) &amp; Windows 10. Specify your VID/PID, protocols, and host DHCP settings.">
   <meta name="keywords" content="USBLAN evaluation, evaluation driver request, Windows 11 USB driver eval, USB Vendor ID, Product ID, DHCP subnet, CDC-NCM, CDC-EEM, Belcarra">
+  <meta name="turnstile-site-key" content="">
   <link rel="canonical" href="https://www.belcarra.com/evaluation-request.html">
   <meta property="og:title" content="OEM Evaluation Driver Request | Belcarra USBLAN">
   <meta property="og:description" content="Request a Belcarra USBLAN OEM Evaluation Driver Kit for Windows 11 (AMD64/ARM64) &amp; Windows 10. Specify your VID/PID, protocols, and host DHCP settings.">
@@ -111,6 +112,7 @@
               <div class="form-group">
                 <label for="eval-email" class="form-label">Corporate / Work Email <span class="required">*</span></label>
                 <input type="email" id="eval-email" name="email" maxlength="254" class="form-control" required placeholder="alex@company.com">
+                <span class="form-help">Company or organizational domain email required (free webmail and disposable domains are not accepted).</span>
               </div>
             </div>
             <div class="form-group" style="margin-top: 0.6rem;">
@@ -231,6 +233,8 @@
             <label for="eval-website">Leave this field empty</label>
             <input id="eval-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
+
+          <div id="eval-turnstile" class="turnstile-slot" style="margin: 0.75rem 0;"></div>
 
           <div id="eval-status" class="form-status" style="display: none;" role="status"></div>
 

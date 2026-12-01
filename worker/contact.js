@@ -17,6 +17,9 @@ export default {
     }
     return onRequestPost({ request, env: {
       SENDING_EMAIL_ADDRESS: "website@forms.belcarra.com",
+      CONTACT_IP_LIMITER: env.CONTACT_IP_LIMITER,
+      CONTACT_SITE_LIMITER: env.CONTACT_SITE_LIMITER,
+      TURNSTILE_SECRET_KEY: env.TURNSTILE_SECRET_KEY,
       EMAIL: {
         async send(email) {
           await env.EMAIL.send(new EmailMessage(
